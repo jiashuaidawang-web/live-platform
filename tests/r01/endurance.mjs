@@ -2,7 +2,8 @@ import {chromium} from 'playwright'
 import {spawn} from 'node:child_process'
 import {setTimeout as sleep} from 'node:timers/promises'
 import assert from 'node:assert/strict'
-const url='http://127.0.0.1:8088'
+const isolated=process.env.LAB_CONTAINER==='1'
+const url=isolated?'http://watch:8088':'http://127.0.0.1:8088'
 const lab=async()=> (await fetch(url+'/api/lab')).json()
 import {once} from 'node:events'
 import {mkdirSync,appendFileSync} from 'node:fs'
@@ -19,10 +20,10 @@ const clock=',drawbox=x=96:y=0:w=512:h=32:color=black:t=fill'+Array.from({length
 function publish(color="red"){
   return spawn('ffmpeg', ['-nostdin','-hide_banner','-loglevel','warning','-re','-f','lavfi','-i',`testsrc2=size=1280x720:rate=30,drawbox=x=0:y=0:w=80:h=80:color=${color}:t=fill${clock}`,
     '-f','lavfi','-i','sine=frequency=440:sample_rate=48000','-c:v','libx264','-preset','ultrafast','-pix_fmt','yuv420p','-g','60','-sc_threshold','0',
-    '-b:v','1872k','-c:a','aac','-b:a','128k','-f','flv','rtmp://127.0.0.1:1935/live/r01'],{stdio:'inherit'})
+    '-b:v','1872k','-c:a','aac','-b:a','128k','-f','flv',isolated?'rtmp://origin:1935/live/r01':'rtmp://127.0.0.1:1935/live/r01'],{stdio:'inherit'})
 }
 
-const browser=await chromium.launch({channel:'chrome',headless:true,args:['--autoplay-policy=no-user-gesture-required','--disable-background-timer-throttling','--disable-renderer-backgrounding']})
+const browser=await chromium.launch({...(isolated?{executablePath:'/usr/bin/chromium'}:{channel:'chrome'}),headless:true,args:['--autoplay-policy=no-user-gesture-required','--disable-background-timer-throttling','--disable-renderer-backgrounding']})
 const quantile=(arr,p)=>arr.length?[...arr].sort((a,b)=>a-b)[Math.ceil(arr.length*p)-1]:null
 const hold=Number(process.env.SOAK_SECONDS||1800)
 assert(Number.isInteger(hold)&&hold>=30&&hold<=1800)

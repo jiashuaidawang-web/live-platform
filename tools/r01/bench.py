@@ -44,6 +44,8 @@ class Viewer:
         return data
 
     def info(self):
+        # Between stages the monitoring socket outlives Node's keep-alive timeout.
+        self.conn.close()
         return json.loads(self.get(BASE + '/api/lab'))
 
     def poll(self):

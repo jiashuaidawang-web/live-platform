@@ -6,6 +6,15 @@ on:
 permissions:
   contents: read
 jobs:
+  windows-check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: |
+          [void][scriptblock]::Create((Get-Content tools/r01/lab.ps1 -Raw))
+          function docker { $global:LASTEXITCODE = 0; Write-Output "Docker simulation (checks only)" }
+          ./tools/r01/lab.ps1 check
   live:
     runs-on: ubuntu-latest
     timeout-minutes: 14

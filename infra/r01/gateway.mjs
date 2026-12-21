@@ -20,11 +20,21 @@ function upstream(path,headers={}) {
 async function probe() {
   try {
     const r=await upstream(playlist)
-    const text=await r.text()
+    let text=await r.text()
     if(!r.ok || !text.startsWith('#EXTM3U')) throw Error('playlist '+r.status)
+    // SRS may return an HLS master with a session-specific child URI.
+    if(text.includes('#EXT-X-STREAM-INF')){
+      const variant=text.split(/\r?\n/).find(l=>l && !l.startsWith('#'))
+      if(!variant)throw Error('missing child playlist')
+      const child=new URL(variant,base+playlist)
+      if(child.pathname!==playlist)throw Error('unexpected child playlist')
+      const inner=await upstream(playlist+child.search)
+      text=await inner.text()
+      if(!inner.ok || !text.includes('#EXTINF:'))throw Error('no media playlist')
+    }
     const lines=text.split(/\r?\n/).filter(l=>l && !l.startsWith('#'))
     const id=lines.at(-1)?.split('?')[0]
-    if(!id) throw Error('no segment')
+    if(!id || !id.endsWith('.ts')) throw Error('no segment')
     if(id!==last){last=id; seen=Date.now()}
     error=''
   } catch(e) {error=e.message}

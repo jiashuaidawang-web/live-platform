@@ -4,8 +4,8 @@ import {setTimeout as sleep} from 'node:timers/promises'
 import assert from 'node:assert/strict'
 const url='http://127.0.0.1:8088'
 const lab=async()=> (await fetch(url+'/api/lab')).json()
-function publish(){
-  return spawn('ffmpeg', ['-nostdin','-hide_banner','-loglevel','warning','-re','-f','lavfi','-i','testsrc2=size=1280x720:rate=30',
+function publish(color="red"){
+  return spawn('ffmpeg', ['-nostdin','-hide_banner','-loglevel','warning','-re','-f','lavfi','-i',`testsrc2=size=1280x720:rate=30,drawbox=x=0:y=0:w=80:h=80:color=${color}:t=fill`,
     '-f','lavfi','-i','sine=frequency=440:sample_rate=48000','-c:v','libx264','-preset','ultrafast','-pix_fmt','yuv420p','-g','60','-sc_threshold','0',
     '-b:v','1872k','-c:a','aac','-b:a','128k','-f','flv','rtmp://127.0.0.1:1935/live/r01'],{stdio:'inherit'})
 }
@@ -34,23 +34,37 @@ try{
     await page.waitForFunction(()=>document.querySelector('video').currentTime>1,null,{timeout:45000})
     return page
   }))
-  await sleep(5000)
+  const marker=(p,green)=>p.waitForFunction(green=>{
+    const v=document.querySelector('video')
+    if(v.readyState<2)return false
+    const ctx=document.createElement('canvas').getContext('2d')
+    ctx.drawImage(v,20,20,1,1,0,0,1,1)
+    const [r,g]=ctx.getImageData(0,0,1,1).data
+    return green?g>r+65:r>g+65
+  },green,{timeout:55000,polling:200})
+  await Promise.all(pages.map(p=>marker(p,false)))
+  await sleep(14000)
   const warm=await lab()
+  assert.equal(warm.state,'LIVE')
   assert(warm.bytes>0 && warm.segments>=2)
   console.log('two viewers',warm)
   pub.kill('SIGINT')
   await sleep(10000)
-  const frames=await Promise.all(pages.map(p=>p.locator('video').evaluate(v=>v.getVideoPlaybackQuality().totalVideoFrames)))
-  pub=publish()
-  await Promise.all(pages.map((p,i)=>p.waitForFunction(n=>{
-    const v=document.querySelector('video')
-    return !v.paused && v.readyState>=2 && v.getVideoPlaybackQuality().totalVideoFrames>0 &&
-      (v.getVideoPlaybackQuality().totalVideoFrames!==n)
-  },frames[i],{timeout:50000})))
+  const repush=Date.now()
+  pub=publish('lime')
+  await Promise.all(pages.map(async p=>{
+    await marker(p,true)
+    console.log('New publisher marker received in ms',Date.now()-repush)
+  }))
   for(const p of pages){
     const t=await p.locator('video').evaluate(v=>v.currentTime)
     await p.waitForFunction(t=>document.querySelector('video').currentTime>t+1,t,{timeout:25000})
     await p.locator('#stop').click()
+    const dl=p.waitForEvent('download')
+    await p.locator('#csv').click()
+    const csv=await dl
+    const {execFileSync}=await import('node:child_process')
+    console.log(execFileSync('python3',['tools/r01/report.py',await csv.path()],{encoding:'utf8'}))
     assert(await p.locator('video').evaluate(v=>!v.getAttribute('src') && v.paused))
   }
   console.log('recovered',await lab())

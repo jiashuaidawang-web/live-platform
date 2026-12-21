@@ -1,0 +1,710 @@
+{
+  "50818123440-measurements-srs.zip": {
+    "bench-20261221-140643/srs.jsonl": {
+      "sha256": "8034978fd93e4466e9b36fb55f368451ebdc0d36466f9f1f0c73df47969725a9",
+      "type": "load",
+      "engine": "srs",
+      "long": true,
+      "results": [
+        {
+          "viewers": 1,
+          "seconds": 600.0,
+          "segments": 300,
+          "bytes": 158141464,
+          "mbps": 2.109,
+          "tsP95ms": 5.45,
+          "valid": true,
+          "originCpuMean": 1.27,
+          "watchCpuMean": 0.66,
+          "watchLastMemory": "26.63MiB",
+          "originLastMemory": "15.54MiB"
+        },
+        {
+          "viewers": 5,
+          "seconds": 600.001,
+          "segments": 1500,
+          "bytes": 791443340,
+          "mbps": 10.553,
+          "tsP95ms": 6.21,
+          "valid": true,
+          "originCpuMean": 1.53,
+          "watchCpuMean": 1.85,
+          "watchLastMemory": "27.13MiB",
+          "originLastMemory": "15.39MiB"
+        },
+        {
+          "viewers": 10,
+          "seconds": 600.001,
+          "segments": 3000,
+          "bytes": 1582215520,
+          "mbps": 21.096,
+          "tsP95ms": 8.7,
+          "valid": true,
+          "originCpuMean": 2.44,
+          "watchCpuMean": 3.58,
+          "watchLastMemory": "40.75MiB",
+          "originLastMemory": "15.44MiB"
+        },
+        {
+          "viewers": 30,
+          "seconds": 600.005,
+          "segments": 9000,
+          "bytes": 4747481280,
+          "mbps": 63.299,
+          "tsP95ms": 9.61,
+          "valid": true,
+          "originCpuMean": 4.37,
+          "watchCpuMean": 12.27,
+          "watchLastMemory": "41.15MiB",
+          "originLastMemory": "15.76MiB"
+        }
+      ]
+    }
+  },
+  "50818123440-measurements-zlm.zip": {
+    "bench-20261221-140650/zlm.jsonl": {
+      "sha256": "088c94eef2e97e41c24205da657d74a1c815adad2c165d4a3bedd30d51bf4117",
+      "type": "load",
+      "engine": "zlm",
+      "long": true,
+      "results": [
+        {
+          "viewers": 1,
+          "seconds": 600.0,
+          "segments": 299,
+          "bytes": 158108940,
+          "mbps": 2.108,
+          "tsP95ms": 4.03,
+          "valid": true,
+          "originCpuMean": 1.55,
+          "watchCpuMean": 0.54,
+          "watchLastMemory": "24.78MiB",
+          "originLastMemory": "13.36MiB"
+        },
+        {
+          "viewers": 5,
+          "seconds": 600.001,
+          "segments": 1500,
+          "bytes": 794199420,
+          "mbps": 10.589,
+          "tsP95ms": 5.64,
+          "valid": true,
+          "originCpuMean": 1.55,
+          "watchCpuMean": 1.51,
+          "watchLastMemory": "30.52MiB",
+          "originLastMemory": "13.34MiB"
+        },
+        {
+          "viewers": 10,
+          "seconds": 600.001,
+          "segments": 3000,
+          "bytes": 1587682560,
+          "mbps": 21.169,
+          "tsP95ms": 6.05,
+          "valid": true,
+          "originCpuMean": 1.81,
+          "watchCpuMean": 2.27,
+          "watchLastMemory": "44.45MiB",
+          "originLastMemory": "13.01MiB"
+        },
+        {
+          "viewers": 30,
+          "seconds": 600.004,
+          "segments": 9000,
+          "bytes": 4764068520,
+          "mbps": 63.52,
+          "tsP95ms": 6.56,
+          "valid": true,
+          "originCpuMean": 2.28,
+          "watchCpuMean": 5.35,
+          "watchLastMemory": "66.57MiB",
+          "originLastMemory": "13.38MiB"
+        }
+      ]
+    }
+  },
+  "50818360370-endurance-srs.zip": {
+    "events.jsonl": {
+      "sha256": "a0e37bed7b44b8ac927b1ef05c2dc9e7eb7e7a8044818ad740dbc57dba412676",
+      "type": "browser",
+      "long": true,
+      "seconds": 1803.23,
+      "bytes": 948302080,
+      "devices": [
+        {
+          "mobile": false,
+          "ok": 20,
+          "p50": 224,
+          "p95": 322,
+          "latencyP95": 5695,
+          "samples": 360,
+          "stallPct": 0,
+          "gaps": 0,
+          "recover": [
+            3547,
+            3033,
+            5254
+          ]
+        },
+        {
+          "mobile": true,
+          "ok": 20,
+          "p50": 249,
+          "p95": 324,
+          "latencyP95": 5751,
+          "samples": 360,
+          "stallPct": 0,
+          "gaps": 0,
+          "recover": [
+            7548,
+            2529,
+            6799
+          ]
+        }
+      ],
+      "functional": true,
+      "quality": false
+    }
+  },
+  "50818360370-endurance-zlm.zip": {
+    "events.jsonl": {
+      "sha256": "510f82f6cedcc2346d0f54ed5910f30456c1c171ba8bab9d99b4e514fb302a72",
+      "type": "browser",
+      "long": true,
+      "seconds": 1802.65,
+      "bytes": 951838360,
+      "devices": [
+        {
+          "mobile": false,
+          "ok": 20,
+          "p50": 231,
+          "p95": 314,
+          "latencyP95": 5839,
+          "samples": 360,
+          "stallPct": 0,
+          "gaps": 0,
+          "recover": [
+            2418,
+            2413,
+            2412
+          ]
+        },
+        {
+          "mobile": true,
+          "ok": 20,
+          "p50": 239,
+          "p95": 298,
+          "latencyP95": 5829,
+          "samples": 360,
+          "stallPct": 0,
+          "gaps": 0,
+          "recover": [
+            2420,
+            2412,
+            2412
+          ]
+        }
+      ],
+      "functional": true,
+      "quality": false
+    }
+  },
+  "50818694826-desktop-srs.zip": {
+    "accept-20261221-140940/1-srs/browser/events.jsonl": {
+      "sha256": "81d437f1a26426c2b770245cd0d0ff61cd1e74c2bbbcae80e9cd5ea1e8d73cca",
+      "type": "browser",
+      "long": false,
+      "seconds": 30.06,
+      "bytes": 15803656,
+      "devices": [
+        {
+          "mobile": false,
+          "ok": 20,
+          "p50": 371,
+          "p95": 441,
+          "latencyP95": 5402,
+          "samples": 6,
+          "stallPct": 0,
+          "gaps": 0,
+          "recover": [
+            7109,
+            3743,
+            4049
+          ]
+        },
+        {
+          "mobile": true,
+          "ok": 20,
+          "p50": 365,
+          "p95": 427,
+          "latencyP95": 5368,
+          "samples": 6,
+          "stallPct": 0,
+          "gaps": 0,
+          "recover": [
+            7107,
+            3743,
+            3539
+          ]
+        }
+      ],
+      "functional": true,
+      "quality": false
+    },
+    "bench-20261221-141054/srs.jsonl": {
+      "sha256": "c8c898085cc8db73f3ee339a73ff1bbb0060755db4c900a2ed0f2bbae095d038",
+      "type": "load",
+      "engine": "srs",
+      "long": false,
+      "results": [
+        {
+          "viewers": 1,
+          "seconds": 20.0,
+          "segments": 10,
+          "bytes": 5269264,
+          "mbps": 2.108,
+          "tsP95ms": 6.66,
+          "valid": true,
+          "originCpuMean": 1.7,
+          "watchCpuMean": 0.9,
+          "watchLastMemory": "20.48MiB",
+          "originLastMemory": "15.05MiB"
+        },
+        {
+          "viewers": 5,
+          "seconds": 20.001,
+          "segments": 50,
+          "bytes": 26330340,
+          "mbps": 10.532,
+          "tsP95ms": 24.41,
+          "valid": true,
+          "originCpuMean": 2.17,
+          "watchCpuMean": 2.29,
+          "watchLastMemory": "23.06MiB",
+          "originLastMemory": "15.47MiB"
+        },
+        {
+          "viewers": 10,
+          "seconds": 20.002,
+          "segments": 100,
+          "bytes": 52378680,
+          "mbps": 20.95,
+          "tsP95ms": 34.4,
+          "valid": true,
+          "originCpuMean": 2.69,
+          "watchCpuMean": 3.65,
+          "watchLastMemory": "57.7MiB",
+          "originLastMemory": "15.45MiB"
+        },
+        {
+          "viewers": 30,
+          "seconds": 20.007,
+          "segments": 300,
+          "bytes": 158816760,
+          "mbps": 63.505,
+          "tsP95ms": 75.11,
+          "valid": true,
+          "originCpuMean": 6.35,
+          "watchCpuMean": 9.03,
+          "watchLastMemory": "40.54MiB",
+          "originLastMemory": "16.68MiB"
+        }
+      ]
+    }
+  },
+  "50818694826-desktop-zlm.zip": {
+    "accept-20261221-140940/1-zlm/browser/events.jsonl": {
+      "sha256": "72fdb527a016baf4d103473544896609e17bb2a1a2f4594105bdfb62d9bc6757",
+      "type": "browser",
+      "long": false,
+      "seconds": 30.05,
+      "bytes": 15785984,
+      "devices": [
+        {
+          "mobile": false,
+          "ok": 20,
+          "p50": 296,
+          "p95": 345,
+          "latencyP95": 6381,
+          "samples": 6,
+          "stallPct": 0,
+          "gaps": 0,
+          "recover": [
+            2621,
+            2611,
+            2519
+          ]
+        },
+        {
+          "mobile": true,
+          "ok": 20,
+          "p50": 300,
+          "p95": 337,
+          "latencyP95": 6448,
+          "samples": 6,
+          "stallPct": 0,
+          "gaps": 0,
+          "recover": [
+            2623,
+            2613,
+            2612
+          ]
+        }
+      ],
+      "functional": true,
+      "quality": false
+    },
+    "bench-20261221-141049/zlm.jsonl": {
+      "sha256": "d30cc4202ddb5e3615e3794a9651bf1524b2b965ec375e5698677287d7615540",
+      "type": "load",
+      "engine": "zlm",
+      "long": false,
+      "results": [
+        {
+          "viewers": 1,
+          "seconds": 20.0,
+          "segments": 9,
+          "bytes": 4778396,
+          "mbps": 1.911,
+          "tsP95ms": 4.77,
+          "valid": true,
+          "originCpuMean": 1.88,
+          "watchCpuMean": 0.91,
+          "watchLastMemory": "19.68MiB",
+          "originLastMemory": "12.17MiB"
+        },
+        {
+          "viewers": 5,
+          "seconds": 20.001,
+          "segments": 45,
+          "bytes": 23824300,
+          "mbps": 9.529,
+          "tsP95ms": 12.02,
+          "valid": true,
+          "originCpuMean": 2.49,
+          "watchCpuMean": 1.11,
+          "watchLastMemory": "27.58MiB",
+          "originLastMemory": "12.3MiB"
+        },
+        {
+          "viewers": 10,
+          "seconds": 20.001,
+          "segments": 90,
+          "bytes": 47475640,
+          "mbps": 18.989,
+          "tsP95ms": 16.32,
+          "valid": true,
+          "originCpuMean": 2.11,
+          "watchCpuMean": 2.64,
+          "watchLastMemory": "46.45MiB",
+          "originLastMemory": "12.89MiB"
+        },
+        {
+          "viewers": 30,
+          "seconds": 20.003,
+          "segments": 270,
+          "bytes": 144180960,
+          "mbps": 57.664,
+          "tsP95ms": 43.52,
+          "valid": true,
+          "originCpuMean": 2.71,
+          "watchCpuMean": 8.61,
+          "watchLastMemory": "55.66MiB",
+          "originLastMemory": "12.86MiB"
+        }
+      ]
+    }
+  },
+  "50820114656-endurance-srs.zip": {
+    "events.jsonl": {
+      "sha256": "64d3727a6f85123a1b206127ddd8e8517684fc3f04e9d010934d5c0f57fea9d4",
+      "type": "browser",
+      "long": true,
+      "seconds": 1802.77,
+      "bytes": 948251320,
+      "devices": [
+        {
+          "mobile": false,
+          "ok": 20,
+          "p50": 182,
+          "p95": 306,
+          "latencyP95": 2822,
+          "samples": 360,
+          "stallPct": 0,
+          "gaps": 0,
+          "recover": [
+            3262,
+            4841,
+            3965
+          ]
+        },
+        {
+          "mobile": true,
+          "ok": 20,
+          "p50": 180,
+          "p95": 240,
+          "latencyP95": 2839,
+          "samples": 360,
+          "stallPct": 0,
+          "gaps": 0,
+          "recover": [
+            3260,
+            4840,
+            4465
+          ]
+        }
+      ],
+      "functional": true,
+      "quality": true
+    }
+  },
+  "50820114656-endurance-zlm.zip": {
+    "events.jsonl": {
+      "sha256": "b3934a1c7cf1d9225544712d1e218f00c6a74a6728178de434112fcd8c662c62",
+      "type": "browser",
+      "long": true,
+      "seconds": 1803.2,
+      "bytes": 951739096,
+      "devices": [
+        {
+          "mobile": false,
+          "ok": 20,
+          "p50": 277,
+          "p95": 412,
+          "latencyP95": 5601,
+          "samples": 360,
+          "stallPct": 0.097,
+          "gaps": 0,
+          "recover": [
+            2428,
+            2411,
+            2412
+          ]
+        },
+        {
+          "mobile": true,
+          "ok": 20,
+          "p50": 278,
+          "p95": 408,
+          "latencyP95": 5652,
+          "samples": 360,
+          "stallPct": 0.097,
+          "gaps": 0,
+          "recover": [
+            2520,
+            2411,
+            2413
+          ]
+        }
+      ],
+      "functional": true,
+      "quality": false
+    }
+  },
+  "50820114754-desktop-srs.zip": {
+    "accept-20261221-141651/1-srs/browser/events.jsonl": {
+      "sha256": "9c52903b75a274b700f9d59d6e64196ee27cee5d8556458e00c0af0b32f80871",
+      "type": "browser",
+      "long": false,
+      "seconds": 30.05,
+      "bytes": 15870960,
+      "devices": [
+        {
+          "mobile": false,
+          "ok": 20,
+          "p50": 263,
+          "p95": 330,
+          "latencyP95": 3695,
+          "samples": 6,
+          "stallPct": 0,
+          "gaps": 0,
+          "recover": [
+            3272,
+            3298,
+            3344
+          ]
+        },
+        {
+          "mobile": true,
+          "ok": 20,
+          "p50": 272,
+          "p95": 313,
+          "latencyP95": 3795,
+          "samples": 6,
+          "stallPct": 0,
+          "gaps": 0,
+          "recover": [
+            3381,
+            3397,
+            3940
+          ]
+        }
+      ],
+      "functional": true,
+      "quality": true
+    },
+    "bench-20261221-141757/srs.jsonl": {
+      "sha256": "76ec800ac79e8fc7756f319eceaf7f331c51a8c51dec7792a1e67bbbafb5c5c6",
+      "type": "load",
+      "engine": "srs",
+      "long": false,
+      "results": [
+        {
+          "viewers": 1,
+          "seconds": 20.0,
+          "segments": 9,
+          "bytes": 4721620,
+          "mbps": 1.889,
+          "tsP95ms": 5.42,
+          "valid": true,
+          "originCpuMean": 1.23,
+          "watchCpuMean": 0.67,
+          "watchLastMemory": "20.61MiB",
+          "originLastMemory": "15.75MiB"
+        },
+        {
+          "viewers": 5,
+          "seconds": 20.001,
+          "segments": 45,
+          "bytes": 23681420,
+          "mbps": 9.472,
+          "tsP95ms": 16.72,
+          "valid": true,
+          "originCpuMean": 1.54,
+          "watchCpuMean": 1.71,
+          "watchLastMemory": "20.98MiB",
+          "originLastMemory": "15.54MiB"
+        },
+        {
+          "viewers": 10,
+          "seconds": 20.002,
+          "segments": 90,
+          "bytes": 46879680,
+          "mbps": 18.75,
+          "tsP95ms": 17.17,
+          "valid": true,
+          "originCpuMean": 1.87,
+          "watchCpuMean": 4.6,
+          "watchLastMemory": "29.21MiB",
+          "originLastMemory": "15.47MiB"
+        },
+        {
+          "viewers": 30,
+          "seconds": 20.003,
+          "segments": 270,
+          "bytes": 142020840,
+          "mbps": 56.8,
+          "tsP95ms": 67.49,
+          "valid": true,
+          "originCpuMean": 3.32,
+          "watchCpuMean": 12.93,
+          "watchLastMemory": "41.18MiB",
+          "originLastMemory": "15.83MiB"
+        }
+      ]
+    }
+  },
+  "50820114754-desktop-zlm.zip": {
+    "accept-20261221-141654/1-zlm/browser/events.jsonl": {
+      "sha256": "a259db0c747b8f85c7ab242f71f2e059f15f969a813ae958464c578e5735f258",
+      "type": "browser",
+      "long": false,
+      "seconds": 30.05,
+      "bytes": 15910064,
+      "devices": [
+        {
+          "mobile": false,
+          "ok": 20,
+          "p50": 271,
+          "p95": 365,
+          "latencyP95": 4802,
+          "samples": 6,
+          "stallPct": 5.831,
+          "gaps": 0,
+          "recover": [
+            2525,
+            2517,
+            2613
+          ]
+        },
+        {
+          "mobile": true,
+          "ok": 20,
+          "p50": 274,
+          "p95": 349,
+          "latencyP95": 4868,
+          "samples": 6,
+          "stallPct": 5.828,
+          "gaps": 0,
+          "recover": [
+            2525,
+            2613,
+            2513
+          ]
+        }
+      ],
+      "functional": true,
+      "quality": false
+    },
+    "bench-20261221-141818/zlm.jsonl": {
+      "sha256": "ef002cbd8437676a3ecc1b559c356211787cf29919f4a22648f6ad5dd26cf47d",
+      "type": "load",
+      "engine": "zlm",
+      "long": false,
+      "results": [
+        {
+          "viewers": 1,
+          "seconds": 20.0,
+          "segments": 10,
+          "bytes": 5278852,
+          "mbps": 2.112,
+          "tsP95ms": 4.32,
+          "valid": true,
+          "originCpuMean": 2.05,
+          "watchCpuMean": 0.54,
+          "watchLastMemory": "19.91MiB",
+          "originLastMemory": "12.34MiB"
+        },
+        {
+          "viewers": 5,
+          "seconds": 20.001,
+          "segments": 50,
+          "bytes": 26397080,
+          "mbps": 10.558,
+          "tsP95ms": 8.6,
+          "valid": true,
+          "originCpuMean": 2.25,
+          "watchCpuMean": 1.2,
+          "watchLastMemory": "21.46MiB",
+          "originLastMemory": "12.57MiB"
+        },
+        {
+          "viewers": 10,
+          "seconds": 20.002,
+          "segments": 100,
+          "bytes": 52489600,
+          "mbps": 20.994,
+          "tsP95ms": 14.75,
+          "valid": true,
+          "originCpuMean": 2.59,
+          "watchCpuMean": 3.4,
+          "watchLastMemory": "35.59MiB",
+          "originLastMemory": "12.92MiB"
+        },
+        {
+          "viewers": 30,
+          "seconds": 20.005,
+          "segments": 300,
+          "bytes": 159296160,
+          "mbps": 63.704,
+          "tsP95ms": 54.97,
+          "valid": true,
+          "originCpuMean": 3.37,
+          "watchCpuMean": 4.9,
+          "watchLastMemory": "55.29MiB",
+          "originLastMemory": "13.02MiB"
+        }
+      ]
+    }
+  }
+}

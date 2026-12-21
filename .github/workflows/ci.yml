@@ -30,6 +30,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure
+      - run: sudo apt-get update && sudo apt-get install -y qt6-base-dev
+      - run: cmake -S apps/live-studio -B build/studio -DWITH_QT=ON && cmake --build build/studio
   web:
     runs-on: ubuntu-latest
     steps:

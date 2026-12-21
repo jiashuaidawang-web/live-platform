@@ -6,6 +6,12 @@ import runpy, json, csv, math
 roots = [p for folder in ('services','apps','media','intelligence')
          for p in Path(folder).glob('live-*') if p.is_dir()]
 assert len(roots)==12 and all((p/'README.md').is_file() for p in roots)
+projects = json.loads(Path('management/projects.json').read_text(encoding='utf8'))
+assert {str(p) for p in roots} == {v["path"] for v in projects.values()}
+for project in projects.values():
+    for name in project["modules"]:
+        module_path = Path(project["path"]) / name
+        assert module_path.is_dir(), module_path
 poms = list(Path('services').rglob('pom.xml'))
 for p in [Path('pom.xml')]+poms:
     tree = ET.parse(p)

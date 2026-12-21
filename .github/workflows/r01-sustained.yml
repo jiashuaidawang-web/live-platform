@@ -1,0 +1,25 @@
+name: R01 sustained load
+on:
+  push:
+    branches: ['perf/r01-hls']
+    paths: ['.github/workflows/r01-sustained.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 57
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [srs, zlm]
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tests/r01/probe.mjs
+      - run: python3 tools/r01/bench.py --engine ${{ matrix.engine }} --seconds 600 --docker-source
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: measurements-${{ matrix.engine }}
+          path: runs/R01/bench-*/*

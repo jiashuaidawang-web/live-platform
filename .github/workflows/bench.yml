@@ -17,7 +17,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node tests/r01/probe.mjs
-      - run: python3 tools/r01/bench.py --engine ${{ matrix.engine }} --seconds 20 --docker-source
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: python3 tools/r01/bench.py --engine ${{ matrix.engine }} --seconds 20
       - if: always()
         uses: actions/upload-artifact@v4
         with:

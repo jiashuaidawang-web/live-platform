@@ -9,3 +9,6 @@
 **/node_modules/
 **/dist/
 **/.env*
+!infra/
+!infra/r01/
+!infra/r01/gateway.mjs

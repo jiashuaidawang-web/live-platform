@@ -22,15 +22,12 @@ jobs:
         shell: pwsh
         run: |
           Get-ChildItem tools/r01/*.ps1 | ForEach-Object { [void][scriptblock]::Create((Get-Content $_.FullName -Raw)) }
-      - name: Build and start
+      - name: Launch via operator scripts
+        shell: pwsh
         run: |
-          if [ "$ENGINE" = srs ]; then
-            echo 'COMPOSE_FILE=infra/r01/compose.yaml:infra/r01/srs.yaml' >> "$GITHUB_ENV"
-          else
-            echo 'COMPOSE_FILE=infra/r01/compose.yaml' >> "$GITHUB_ENV"
-            echo 'ORIGIN_IMAGE=zlmediakit/zlmediakit:master' >> "$GITHUB_ENV"
-          fi
-      - run: docker compose up -d --build && docker compose images
+          ./tools/r01/lab.ps1 up -Engine $env:ENGINE
+          ./tools/r01/lab.ps1 status
+          ./tools/r01/lab.ps1 sample -Seconds 5
       - name: Setup synthetic source
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
@@ -42,6 +39,9 @@ jobs:
       - name: RTMP to two browser contexts
         run: node tests/r01/smoke.mjs
       - if: always()
+        shell: pwsh
         run: |
-          docker compose logs --tail 35 || true
-          docker compose down
+          if (Test-Path runs/R01/current.json) {
+            ./tools/r01/lab.ps1 logs
+            ./tools/r01/lab.ps1 down
+          }

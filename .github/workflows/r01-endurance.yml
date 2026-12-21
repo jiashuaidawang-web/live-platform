@@ -1,8 +1,8 @@
 name: R01 browser endurance
 on:
   push:
-    branches: ['perf/r01-hls']
-    paths: ['.github/workflows/r01-endurance.yml','tests/r01/endurance.mjs']
+    branches: ['perf/r01-hls','perf/r01-desktop']
+    paths: ['.github/workflows/r01-endurance.yml','tests/r01/endurance.mjs','media/live-player/web/index.ts']
   workflow_dispatch:
 permissions:
   contents: read

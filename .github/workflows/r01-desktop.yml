@@ -2,7 +2,7 @@ name: R01 Docker Desktop rehearsal
 on:
   push:
     branches: ['perf/r01-desktop']
-    paths: ['.github/workflows/r01-desktop.yml','tools/r01/accept.py','tests/r01/Browser.Dockerfile','tests/r01/endurance.mjs']
+    paths: ['.github/workflows/r01-desktop.yml','tools/r01/accept.py','tests/r01/Browser.Dockerfile','tests/r01/endurance.mjs','media/live-player/web/index.ts']
   workflow_dispatch:
 permissions:
   contents: read

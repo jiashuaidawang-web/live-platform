@@ -37,7 +37,7 @@ export function watch(video: HTMLVideoElement, path: string, notify:(s:string)=>
       video.src=path
       start()
     }else if(Hls.isSupported()){
-      hls=new Hls({liveSyncDurationCount:2,liveMaxLatencyDurationCount:5,backBufferLength:10,maxBufferLength:10})
+      hls=new Hls({liveSyncDurationCount:1,liveMaxLatencyDurationCount:5,backBufferLength:10,maxBufferLength:10})
       hls.on(Hls.Events.ERROR,(_,d)=>{if(tag===serial && d.fatal)reconnect()})
       hls.on(Hls.Events.MANIFEST_PARSED,start)
       hls.loadSource(path)

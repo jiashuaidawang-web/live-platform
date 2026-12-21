@@ -1,0 +1,6 @@
+{
+  "event_id": "evt-1",
+  "session_id": "s-1",
+  "room_id": "r-1",
+  "type": "ROOM_ENTER"
+}

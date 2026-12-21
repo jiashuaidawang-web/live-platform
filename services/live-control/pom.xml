@@ -1,0 +1,24 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-parent</artifactId><version>3.5.7</version><relativePath/></parent>
+  <groupId>dev.live</groupId>
+  <artifactId>live-control-parent</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+  <properties><java.version>21</java.version></properties>
+  <modules>
+    <module>live-control-bootstrap</module>
+    <module>live-control-node</module>
+    <module>live-control-stream</module>
+    <module>live-control-ingest</module>
+    <module>live-control-transcode</module>
+    <module>live-control-record</module>
+    <module>live-control-cdn</module>
+    <module>live-control-scheduler</module>
+    <module>live-control-quality</module>
+    <module>live-control-cost</module>
+    <module>live-control-alert</module>
+    <module>live-control-adapter</module>
+    <module>live-control-audit</module>
+  </modules>
+</project>

@@ -1,0 +1,8 @@
+syntax = "proto3";
+package live.ai.v1;
+option java_multiple_files = true;
+message Inference {
+  string request_id = 1;
+  string session_id = 2;
+  int64 offset_ms = 3;
+}

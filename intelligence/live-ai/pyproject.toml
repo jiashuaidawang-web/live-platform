@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "live-ai"
+version = "0.1.0"
+requires-python = ">=3.11"
+
+[tool.setuptools]
+packages = ["live_ai", "live_ai.asr", "live_ai.ocr", "live_ai.vision", "live_ai.multimodal", "live_ai.moderation", "live_ai.highlights", "live_ai.summarization", "live_ai.inference", "live_ai.evaluation", "live_ai.datasets"]
+
+[tool.setuptools.package-dir]
+"live_ai" = "."

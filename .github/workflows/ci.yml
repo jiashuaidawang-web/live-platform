@@ -1,0 +1,47 @@
+name: Platform baseline
+on:
+  push:
+    paths-ignore: ['docs/**', '**/*.md']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python3 tests/integration/check.py
+      - run: pip install ./intelligence/live-ai ./intelligence/live-recommend && python -m live_ai && python -m live_recommend
+      - run: sudo apt-get update && sudo apt-get install -y protobuf-compiler && sh tools/generators/proto.sh
+      - run: docker compose -f infra/compose/compose.yaml --profile srs config -q && docker compose -f infra/compose/compose.yaml --profile zlm config -q
+  java:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21', cache: maven}
+      - run: mvn -B -ntp verify
+      - run: bash tests/integration/java.sh
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: npm install --no-audit --no-fund && npm run build
+  mobile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable}
+      - working-directory: apps/live-app
+        run: flutter pub get && flutter analyze && flutter test

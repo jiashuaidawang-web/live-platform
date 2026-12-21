@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(LivePlatform LANGUAGES CXX)
+enable_testing()
+add_subdirectory(media/live-media)
+add_subdirectory(media/live-edge)
+add_subdirectory(media/live-player)
+add_subdirectory(apps/live-studio)

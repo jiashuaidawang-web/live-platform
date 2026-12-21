@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "live-recommend"
+version = "0.1.0"
+requires-python = ">=3.11"
+
+[tool.setuptools]
+packages = ["live_recommend", "live_recommend.profile", "live_recommend.feature", "live_recommend.embedding", "live_recommend.recall", "live_recommend.ranking", "live_recommend.reranking", "live_recommend.training", "live_recommend.serving", "live_recommend.evaluation", "live_recommend.experiment", "live_recommend.feedback"]
+
+[tool.setuptools.package-dir]
+"live_recommend" = "."

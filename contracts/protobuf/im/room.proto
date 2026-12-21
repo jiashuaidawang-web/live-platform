@@ -1,0 +1,7 @@
+syntax = "proto3";
+package live.im.v1;
+option java_multiple_files = true;
+message Room {
+  string room_id = 1;
+  string session_id = 2;
+}

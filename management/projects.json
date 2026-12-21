@@ -1,0 +1,195 @@
+{
+  "server": {
+    "path": "services/live-server",
+    "modules": [
+      "live-bootstrap",
+      "live-common",
+      "live-framework",
+      "live-auth",
+      "live-user",
+      "live-anchor",
+      "live-room",
+      "live-session",
+      "live-follow",
+      "live-fans",
+      "live-level",
+      "live-gift",
+      "live-ranking",
+      "live-pk",
+      "live-mic",
+      "live-wallet",
+      "live-recharge",
+      "live-payment",
+      "live-settlement",
+      "live-guild",
+      "live-product",
+      "live-order",
+      "live-marketing",
+      "live-replay",
+      "live-video",
+      "live-moderation",
+      "live-risk",
+      "live-report",
+      "live-operation",
+      "live-statistics",
+      "live-notification",
+      "live-agent",
+      "live-audit",
+      "live-system"
+    ]
+  },
+  "im": {
+    "path": "services/live-im",
+    "modules": [
+      "live-im-bootstrap",
+      "live-im-protocol",
+      "live-im-gateway",
+      "live-im-connection",
+      "live-im-router",
+      "live-im-broadcast",
+      "live-im-presence",
+      "live-im-message",
+      "live-im-limiter",
+      "live-im-cluster",
+      "live-im-metrics",
+      "live-im-benchmark"
+    ]
+  },
+  "control": {
+    "path": "services/live-control",
+    "modules": [
+      "live-control-bootstrap",
+      "live-control-node",
+      "live-control-stream",
+      "live-control-ingest",
+      "live-control-transcode",
+      "live-control-record",
+      "live-control-cdn",
+      "live-control-scheduler",
+      "live-control-quality",
+      "live-control-cost",
+      "live-control-alert",
+      "live-control-adapter",
+      "live-control-audit"
+    ]
+  },
+  "media": {
+    "path": "media/live-media",
+    "modules": [
+      "src/core",
+      "src/capture",
+      "src/codec",
+      "src/transcoder",
+      "src/mixer",
+      "src/filter",
+      "src/audio",
+      "src/recorder",
+      "src/gpu",
+      "src/protocol",
+      "src/metrics",
+      "src/rpc"
+    ]
+  },
+  "studio": {
+    "path": "apps/live-studio",
+    "modules": [
+      "ui",
+      "scene",
+      "source",
+      "camera",
+      "screen",
+      "microphone",
+      "beauty",
+      "background",
+      "renderer",
+      "encoder",
+      "publisher",
+      "assistant"
+    ]
+  },
+  "player": {
+    "path": "media/live-player",
+    "modules": [
+      "web",
+      "native",
+      "android",
+      "ios",
+      "flutter",
+      "abr",
+      "qos",
+      "buffer"
+    ]
+  },
+  "edge": {
+    "path": "media/live-edge",
+    "modules": [
+      "origin",
+      "relay",
+      "cache",
+      "peer",
+      "transport",
+      "bandwidth",
+      "health",
+      "metrics"
+    ]
+  },
+  "ai": {
+    "path": "intelligence/live-ai",
+    "modules": [
+      "asr",
+      "ocr",
+      "vision",
+      "multimodal",
+      "moderation",
+      "highlights",
+      "summarization",
+      "inference",
+      "evaluation",
+      "datasets"
+    ]
+  },
+  "recommend": {
+    "path": "intelligence/live-recommend",
+    "modules": [
+      "profile",
+      "feature",
+      "embedding",
+      "recall",
+      "ranking",
+      "reranking",
+      "training",
+      "serving",
+      "evaluation",
+      "experiment",
+      "feedback"
+    ]
+  },
+  "web": {
+    "path": "apps/live-web",
+    "modules": [
+      "src/views/home",
+      "src/views/room",
+      "src/views/account",
+      "src/views/replay"
+    ]
+  },
+  "admin": {
+    "path": "apps/live-admin",
+    "modules": [
+      "src/views/dashboard",
+      "src/views/rooms",
+      "src/views/nodes",
+      "src/views/costs",
+      "src/views/audit"
+    ]
+  },
+  "app": {
+    "path": "apps/live-app",
+    "modules": [
+      "lib/home",
+      "lib/room",
+      "lib/publish",
+      "lib/account"
+    ]
+  }
+}

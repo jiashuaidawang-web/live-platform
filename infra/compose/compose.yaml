@@ -1,0 +1,10 @@
+name: live-lab
+services:
+  srs:
+    image: "${SRS_IMAGE:-ossrs/srs:5}"
+    profiles: [srs]
+    ports: ["127.0.0.1:1935:1935","127.0.0.1:8088:8080"]
+  zlmediakit:
+    image: "${ZLM_IMAGE:-zlmediakit/zlmediakit:master}"
+    profiles: [zlm]
+    ports: ["127.0.0.1:1935:1935","127.0.0.1:8088:80"]

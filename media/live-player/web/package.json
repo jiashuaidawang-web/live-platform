@@ -1,0 +1,13 @@
+{
+  "name": "@live/player",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "exports": "./index.ts",
+  "scripts": {
+    "build": "tsc -p ."
+  },
+  "devDependencies": {
+    "typescript": "~5.8.3"
+  }
+}

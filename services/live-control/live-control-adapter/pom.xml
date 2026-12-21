@@ -1,0 +1,14 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>dev.live</groupId><artifactId>live-control-parent</artifactId><version>0.1.0-SNAPSHOT</version></parent>
+  <artifactId>live-control-adapter</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+  <modules>
+    <module>adapter-srs</module>
+    <module>adapter-zlmediakit</module>
+    <module>adapter-aliyun</module>
+    <module>adapter-tencent</module>
+    <module>adapter-self-hosted</module>
+  </modules>
+</project>

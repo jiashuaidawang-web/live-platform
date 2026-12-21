@@ -1,0 +1,8 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>dev.live</groupId><artifactId>live-server-parent</artifactId><version>0.1.0-SNAPSHOT</version></parent>
+  <artifactId>live-system</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
+  <packaging>jar</packaging>
+
+</project>

@@ -1,0 +1,7 @@
+syntax = "proto3";
+package live.media.v1;
+option java_multiple_files = true;
+message Stream {
+  string session_id = 1;
+  string stream_id = 2;
+}

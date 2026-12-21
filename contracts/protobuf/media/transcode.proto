@@ -1,0 +1,9 @@
+syntax = "proto3";
+package live.media.v1;
+option java_multiple_files = true;
+message Transcode {
+  string stream_id = 1;
+  uint32 width = 2;
+  uint32 height = 3;
+  uint32 kbps = 4;
+}

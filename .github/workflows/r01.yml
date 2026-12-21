@@ -35,6 +35,10 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           npm install --prefix tests/r01 --no-save playwright@1.55.0
+      - name: PowerShell gateway probe
+        shell: pwsh
+        run: |
+          ./tools/r01/lab.ps1 check
       - name: RTMP to two browser contexts
         run: node tests/r01/smoke.mjs
       - if: always()

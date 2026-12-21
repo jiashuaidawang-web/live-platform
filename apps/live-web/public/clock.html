@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>OBS 源时间码</title><style>body{margin:0;width:100%;color:#98f9e4;font:bold 46px monospace}time{display:inline-block;background:#091622;padding:9px 18px;border-radius:10px}</style><time></time><script>
+const clock=document.querySelector('time')
+function tick(){clock.textContent=new Date().toISOString().slice(11,23)+' UTC';requestAnimationFrame(tick)}
+tick()
+</script></html>

@@ -64,7 +64,7 @@ createServer(async (req,res)=>{
       res.once('finish',()=>{bytes+=data.length;segments++})
       return send(res,r.status,'video/mp2t',data)
     }
-    if(p==='/' || /^\/assets\/[\w.-]+\.(js|css)$/.test(p)){
+    if(p==='/' || p==='/clock.html' || /^\/assets\/[\w.-]+\.(js|css)$/.test(p)){
       const f=p==='/'?'/index.html':p
       return send(res,200,types[f.split('.').pop()],await readFile('dist'+f))
     }

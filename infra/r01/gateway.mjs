@@ -17,9 +17,11 @@ function send(res,status,type,data) {
 function upstream(path,headers={}) {
   return fetch(base+path,{signal:AbortSignal.timeout(6000),redirect:'error',headers})
 }
+// Keep the probe on one SRS session. Rediscover the child on expiry or stale data.
+let probePath=playlist
 async function probe() {
   try {
-    const r=await upstream(playlist)
+    const r=await upstream(probePath)
     let text=await r.text()
     if(!r.ok || !text.startsWith('#EXTM3U')) throw Error('playlist '+r.status)
     // SRS may return an HLS master with a session-specific child URI.
@@ -28,7 +30,8 @@ async function probe() {
       if(!variant)throw Error('missing child playlist')
       const child=new URL(variant,base+playlist)
       if(child.pathname!==playlist)throw Error('unexpected child playlist')
-      const inner=await upstream(playlist+child.search)
+      probePath=playlist+child.search
+      const inner=await upstream(probePath)
       text=await inner.text()
       if(!inner.ok || !text.includes('#EXTINF:'))throw Error('no media playlist')
     }
@@ -36,8 +39,9 @@ async function probe() {
     const id=lines.at(-1)?.split('?')[0]
     if(!id || !id.endsWith('.ts')) throw Error('no segment')
     if(id!==last){last=id; seen=Date.now()}
+    if(Date.now()-seen>=12000)probePath=playlist
     error=''
-  } catch(e) {error=e.message}
+  } catch(e) {probePath=playlist;error=e.message}
   setTimeout(probe,2000)
 }
 probe()

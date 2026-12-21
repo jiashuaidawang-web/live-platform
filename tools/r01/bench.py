@@ -138,14 +138,16 @@ def run(engine, seconds, folder):
     lab = Viewer()
     pub = None
     src = name+'-src'
-    native = shutil.which('ffmpeg')
+    native = shutil.which('ffmpeg') if not args.docker_source else None
     with (folder/(engine+'.jsonl')).open('w', encoding='utf8') as log, (folder/(engine+'-source.log')).open('wb') as err:
         try:
             dc('up','-d','--build',check=True)
             ids = dc('ps','-q',capture_output=True,text=True,check=True).stdout.split()
             if len(ids)!=2:
                 raise RuntimeError('expected two containers')
-            print(output('docker','image','inspect',IMAGES[engine],'--format','{{json .RepoDigests}}'), flush=True)
+            digest = output('docker','image','inspect',IMAGES[engine],'--format','{{json .RepoDigests}}')
+            print(digest, flush=True)
+            print(json.dumps(dict(image=digest, source=native or 'mwader/static-ffmpeg:7.1', args=SOURCE)), file=log,flush=True)
             for _ in range(30):
                 try:
                     if lab.info()['run']==name:
@@ -187,6 +189,7 @@ if __name__=='__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--engine', choices=['srs','zlm','both'], default='both')
     p.add_argument('--seconds', type=int, default=20)
+    p.add_argument('--docker-source',action='store_true')
     p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[2])
     args = p.parse_args()
     if not 15 <= args.seconds <= 600:
@@ -197,7 +200,11 @@ if __name__=='__main__':
     if Path('runs/R01/current.json').exists():
         p.error('lab active; finish it first')
     folder = Path('runs/R01')/time.strftime('bench-%Y%m%d-%H%M%S')
+    context = os.environ.get('DOCKER_HOST') or output('docker','context','inspect','--format','{{.Endpoints.docker.Host}}')
+    if not context.startswith(('npipe:','unix:')):
+        p.error('local Docker Desktop or local Docker Engine required')
     folder.mkdir(parents=True)
+    (folder/'environment.txt').write_text(output('docker','info','--format','{{.ServerVersion}} {{.OSType}} CPUs={{.NCPU}} RAM={{.MemTotal}}')+'\n'+output('docker','compose','version'),encoding='utf8')
     print('Results:',folder.resolve(),flush=True)
     for engine in (IMAGES if args.engine=='both' else [args.engine]):
         print('Testing',engine,flush=True)

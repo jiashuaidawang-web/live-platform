@@ -1,0 +1,11 @@
+**
+!apps/
+!apps/live-web/
+!apps/live-web/**
+!media/
+!media/live-player/
+!media/live-player/web/
+!media/live-player/web/**
+**/node_modules/
+**/dist/
+**/.env*

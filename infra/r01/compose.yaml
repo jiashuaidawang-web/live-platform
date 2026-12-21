@@ -1,0 +1,20 @@
+name: live-r01
+services:
+  origin:
+    image: ${ORIGIN_IMAGE:-ossrs/srs:6}
+    ports:
+      - "${LAB_IP:-127.0.0.1}:1935:1935"
+    restart: "no"
+  watch:
+    build:
+      context: ../..
+      dockerfile: infra/r01/Dockerfile
+    environment:
+      ENGINE: ${ENGINE:-srs}
+      RUN_ID: ${RUN_ID:-local}
+    ports:
+      - "${LAB_IP:-127.0.0.1}:8088:8088"
+    depends_on: [origin]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]

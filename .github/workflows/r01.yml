@@ -1,0 +1,43 @@
+name: R01 LAN playback
+on:
+  push:
+    paths: ['infra/r01/**','apps/live-web/**','media/live-player/web/**','tools/r01/**','tests/r01/**','.github/workflows/r01.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [srs, zlm]
+    env:
+      ENGINE: ${{ matrix.engine }}
+      RUN_ID: ci-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test PowerShell scripts
+        shell: pwsh
+        run: |
+          Get-ChildItem tools/r01/*.ps1 | ForEach-Object { [void][scriptblock]::Create((Get-Content $_.FullName -Raw)) }
+      - name: Build and start
+        run: |
+          if [ "$ENGINE" = srs ]; then
+            echo 'COMPOSE_FILE=infra/r01/compose.yaml:infra/r01/srs.yaml' >> "$GITHUB_ENV"
+          else
+            echo 'COMPOSE_FILE=infra/r01/compose.yaml' >> "$GITHUB_ENV"
+            echo 'ORIGIN_IMAGE=zlmediakit/zlmediakit:master' >> "$GITHUB_ENV"
+          fi
+      - run: docker compose up -d --build && docker compose images
+      - name: Setup synthetic source
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npm install --prefix tests/r01 --no-save playwright@1.55.0
+      - name: RTMP to two browser contexts
+        run: node tests/r01/smoke.mjs
+      - if: always()
+        run: |
+          docker compose logs --tail 35 || true
+          docker compose down

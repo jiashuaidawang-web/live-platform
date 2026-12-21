@@ -1,0 +1,5 @@
+services:
+  origin:
+    command: ["./objs/srs", "-c", "conf/r01.conf"]
+    volumes:
+      - ./srs.conf:/usr/local/srs/conf/r01.conf:ro

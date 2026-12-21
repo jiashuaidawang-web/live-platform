@@ -163,7 +163,7 @@ def run(engine, seconds, folder):
                 cmd = [native]+SOURCE+['rtmp://127.0.0.1:1935/live/r01']
             else:
                 cmd = ['docker','run','--rm','--name',src,'--network',name+'_default',
-                       '--entrypoint','ffmpeg','mwader/static-ffmpeg:7.1']+SOURCE+['rtmp://origin:1935/live/r01']
+                       '--entrypoint','/ffmpeg','mwader/static-ffmpeg:7.1']+SOURCE+['rtmp://origin:1935/live/r01']
             pub = sp.Popen(cmd,stderr=err,stdout=err)
             for _ in range(120):
                 if pub.poll() is not None:
@@ -196,7 +196,7 @@ if __name__=='__main__':
     args = p.parse_args()
     if not 15 <= args.seconds <= 600:
         p.error('15..600 seconds per stage')
-    os.chdir(args.root)
+    os.chdir(args.root.resolve())
     if not Path('infra/r01/compose.yaml').is_file():
         p.error('R01 project not found')
     if Path('runs/R01/current.json').exists():
